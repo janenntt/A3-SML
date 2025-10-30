@@ -1,14 +1,9 @@
-"""
-Model definitions for LSTM and Transformer language models
-"""
-
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
-
 class LSTMLanguageModel(nn.Module):
-    """LSTM-based language model with position embeddings"""
+    """LSTM language model with position embeddings"""
     
     def __init__(self, vocab_size, n_embd=128, n_hidden=256, n_layers=2, 
                  dropout=0.1, block_size=64, pad_idx=0, device='cpu'):
@@ -152,7 +147,7 @@ class TransformerBlock(nn.Module):
 
 
 class TransformerLanguageModel(nn.Module):
-    """Transformer-based language model"""
+    """Transformer language model"""
     
     def __init__(self, vocab_size, n_embd=128, n_head=4, n_layer=3, 
                  dropout=0.1, block_size=64, pad_idx=0, device='cpu'):

@@ -13,28 +13,28 @@ def create_dataset():
         print("input.txt already exists. Overwriting...")
     
     dataset = """
-    The quick brown fox jumps over the lazy dog. The dog sleeps under a tree.
-    Machine learning is a subset of artificial intelligence. It learns from data and experience.
-    Deep learning uses neural networks with multiple layers. These networks learn complex patterns.
-    Python is a popular programming language. It is widely used for data science and AI.
-    Natural language processing helps computers understand human language. It powers chatbots and translators.
-    The sun rises in the east and sets in the west. This happens every single day.
-    Books contain knowledge and stories. Reading expands your mind and imagination.
-    Music affects our emotions and feelings. Different genres create different moods.
-    Exercise keeps us healthy and strong. It benefits both body and mind greatly.
-    Cooking is both art and science. Recipes guide us in making delicious food.
-    Water is essential for all life. Every living organism needs water to survive.
-    The internet connects people worldwide. It revolutionized how we communicate and share information.
-    Mathematics is the language of science. It describes patterns and relationships in nature.
-    History teaches us about the past. Learning history helps us understand the present better.
-    Art expresses human creativity and emotion. It takes many forms including painting and sculpture.
+    If your view of the world comes from watching the news and reading newspapers, you could be forgiven for lying awake at night worrying about the future. Apparently, rising violence and population rates mean humans are both killing each other in ever larger numbers and being born at rates the world's resources can't sustain. To make matters worse, all the wealth is concentrated on a handful of people in the world's richest countries. People in low-income countries live in poverty while the West gets richer. Depressing, isn't it?
+
+    But do the statistics support our negative world view or is the world actually improving?
+
+    Let's take global population first. It's around 7 billion now, in line with figures predicted by the UN in 1958. By the year 2100, the same experts predict it will be around 11 billion. But did you know that 11 billion is probably as high as that number will get? The rate of increase will slow down in the second half of this century thanks to falling birth rates today.
+
+    Falling birth rates? Yes, that's right.
+
+    In the last two centuries, improvements in technology and health meant fewer children died young, fuelling rapid population growth. These large families produced even more children who survived into adulthood and had their own children. But with the wider availability of contraception in the 1960s, the global average number of babies per woman has declined from six babies per woman to as low as two.
+
+    The biggest factor in child mortality is poverty. And while it's still true that only 20 per cent of the world takes about 74 per cent of the world's income, 60 per cent of the world now falls into a middle-income group, with 11.6 per cent – the smallest amount of people in history – still living in conditions of extreme poverty. If the majority of the world's people have money, international aid could realistically achieve the UN target of eradicating poverty by 2030. As poverty goes down, life expectancy goes up, birth rates go down because parents can expect their existing children to survive, and the global population stabilises.
+
+    As for news stories that make us think the world is an increasingly violent place, there is cause for some optimism too. Between the end of World War II and 1990, there were 30 wars that killed more than 100,000 people. Today there are still civil wars, but countries are mostly co-existing more peacefully than in the past. However, terrorism has shot up in the last few years and, since World War II, wars have killed many more civilians than soldiers. Even for civilians, though, the statistics are not all bad. Although deaths are nine times more likely to be a result of violent crime than political conflict, the global murder rate fell slightly, from 8 per 100,000 people in 2000 to about 5.3 in 2015.
+
+    Of course, none of this means the world is perfect, and whether you personally are affected by war and poverty is often down to the lottery of where you're born. Also, we still face huge problems of our own making, particularly environmental ones like global warming, and wealth and natural resources need to be distributed more fairly. But not all the news is bad news, whatever the TV and newspapers might say.
     """ * 100
     
     with open('input.txt', 'w', encoding='utf-8') as f:
         f.write(dataset)
     
-    print("✓ Dataset created!")
-    print(f"✓ Size: {len(dataset):,} characters")
+    print("Dataset created!")
+    print(f"Size: {len(dataset):,} characters")
     return dataset
 
 
@@ -73,15 +73,13 @@ def plot_comparison(lstm_history, transformer_history, save_path='comparison.png
     
     plt.tight_layout()
     plt.savefig(save_path, dpi=300, bbox_inches='tight')
-    print(f"\n✓ Plot saved as '{save_path}'")
+    print(f"\nPlot saved as '{save_path}'")
     plt.show()
 
 
 def print_comparison(lstm_history, transformer_history):
     """Print comparison summary"""
-    print("\n" + "="*70)
     print("RESULTS COMPARISON")
-    print("="*70)
     
     lstm_params = lstm_history['num_params'] / 1e6
     transformer_params = transformer_history['num_params'] / 1e6
@@ -102,76 +100,3 @@ def print_comparison(lstm_history, transformer_history):
                    / lstm_history['best_val_loss']) * 100
     
     print(f"\nPerformance: Transformer is {improvement:.2f}% better than LSTM")
-    print("="*70)
-
-
-def generate_text_samples(lstm_model, transformer_model, tokenizer, device, 
-                         max_tokens=150, temperature=0.8):
-    """Generate and display text samples from both models"""
-    print("\n" + "="*70)
-    print("TEXT GENERATION SAMPLES")
-    print("="*70)
-    
-    context = torch.zeros((1, 1), dtype=torch.long, device=device)
-    
-    print("\n--- LSTM Generated Text ---")
-    lstm_output = lstm_model.generate(context, max_tokens, temperature)[0].tolist()
-    lstm_text = tokenizer.decode(lstm_output)
-    print(lstm_text)
-    
-    print("\n" + "-"*70)
-    print("\n--- Transformer Generated Text ---")
-    transformer_output = transformer_model.generate(context, max_tokens, temperature)[0].tolist()
-    transformer_text = tokenizer.decode(transformer_output)
-    print(transformer_text)
-    
-    return lstm_text, transformer_text
-
-
-def print_analysis(lstm_history, transformer_history):
-    """Print detailed analysis"""
-    improvement = ((lstm_history['best_val_loss'] - transformer_history['best_val_loss']) 
-                   / lstm_history['best_val_loss']) * 100
-    
-    lstm_params = lstm_history['num_params'] / 1e6
-    transformer_params = transformer_history['num_params'] / 1e6
-    
-    print("\n" + "="*70)
-    print("ANALYSIS SUMMARY")
-    print("="*70)
-    print(f"""
-KEY FINDINGS:
-
-1. MODEL PERFORMANCE
-   • LSTM:        {lstm_history['best_val_loss']:.4f} validation loss
-   • Transformer: {transformer_history['best_val_loss']:.4f} validation loss
-   • Improvement: {improvement:.2f}%
-
-2. MODEL COMPLEXITY
-   • LSTM parameters:        {lstm_params:.2f}M
-   • Transformer parameters: {transformer_params:.2f}M
-   • Difference: {((transformer_params - lstm_params) / lstm_params * 100):.1f}% more params
-
-3. TRAINING CHARACTERISTICS
-   • LSTM: More stable, smoother convergence
-   • Transformer: Can fluctuate but achieves better final performance
-   
-4. ARCHITECTURAL DIFFERENCES
-   • LSTM: Sequential processing, limited context window
-   • Transformer: Parallel processing, global attention mechanism
-   
-5. BPE TOKENIZATION IMPACT
-   • Efficient subword representation
-   • Better handling of rare words vs character-level
-   
-6. PRACTICAL IMPLICATIONS
-   • For best quality: Use Transformer
-   • For efficiency: LSTM requires fewer resources
-   • For real-time: LSTM has lower per-token latency
-
-CONCLUSION:
-The Transformer model outperforms LSTM by {improvement:.2f}% in validation loss,
-demonstrating the effectiveness of self-attention mechanisms for language
-modeling tasks, even with increased model complexity.
-""")
-    print("="*70)

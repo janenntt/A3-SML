@@ -11,7 +11,7 @@ from tokenizers.pre_tokenizers import Whitespace
 import time
 
 
-def train_bpe_tokenizer(train_text, vocab_size=5000):
+def train_bpe_tokenizer(train_text, vocab_size=10000):
     """Train a BPE tokenizer on the training text"""
     print(f"Training BPE tokenizer with vocab size {vocab_size}...")
     
@@ -28,7 +28,7 @@ def train_bpe_tokenizer(train_text, vocab_size=5000):
     tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
     
     actual_vocab_size = tokenizer.get_vocab_size()
-    print(f"✓ Tokenizer trained with vocab size: {actual_vocab_size}")
+    print(f"Tokenizer trained with vocab size: {actual_vocab_size}")
     
     return tokenizer
 
@@ -95,9 +95,7 @@ def train_model(model, train_data, val_data, config, model_name="Model"):
     Returns:
         Dictionary with training history
     """
-    print(f"\n{'='*70}")
     print(f"TRAINING {model_name}")
-    print(f"{'='*70}")
     
     num_params = sum(p.numel() for p in model.parameters())
     print(f"Parameters: {num_params / 1e6:.2f}M")
@@ -145,8 +143,8 @@ def train_model(model, train_data, val_data, config, model_name="Model"):
         optimizer.step()
     
     total_time = time.time() - start_time
-    print(f"\n✓ Training completed in {total_time:.1f}s")
-    print(f"✓ Best validation loss: {best_val_loss:.4f}")
+    print(f"\nTraining completed in {total_time:.1f}s")
+    print(f"Best validation loss: {best_val_loss:.4f}")
     
     return {
         'train_losses': train_losses,
